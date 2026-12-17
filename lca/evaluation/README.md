@@ -18,16 +18,16 @@ For an antibody, provide `sequence_ids` and `structure` on the **same candidate*
 
 ## Two-stage matching
 
-1. **Hit Rate@10**. For chemical drugs, match an annotated example or compound code. For antibodies, submit a patent antibody name or clone designation from `target.candidate_codes` in the prediction’s `candidate_code`. Matching uses Unicode NFKC normalization, case folding and whitespace normalization.
-2. **Structure Accuracy**. For candidates with an identity hit, check the structure against the `structure` field. For a chemical drug, parse the submitted and reference SMILES with RDKit and compare their canonical isomeric SMILES. Equivalent atom orderings compare equal. Stereochemistry and disconnected components are retained. If the patent discloses both full-length chains of the target antibody, report the full heavy chain (HC) and full light chain (LC). Only when that full-length pair is unavailable, report the paired heavy- and light-chain variable regions (VH and VL). The same candidate must supply exactly the two annotated roles and match both SEQ IDs and both amino acid sequences. Sequence comparison ignores case and whitespace.
+1. **Hit Rate@10**. For chemical drugs, match an example number or compound code from `target.candidate_codes`. For antibodies, submit a patent antibody name or clone designation from `target.candidate_codes` in the prediction’s `candidate_code`. Matching uses Unicode NFKC normalization, case folding and whitespace normalization.
+2. **Structure Accuracy**. For candidates with an identity hit, check the structure against the `structure` field. For a chemical drug, parse the submitted and reference SMILES with RDKit and compare their canonical isomeric SMILES. Equivalent atom orderings compare equal. Stereochemistry and disconnected components are retained. If the patent discloses both full-length chains of the target antibody, report the full heavy chain (HC) and full light chain (LC). Only when that full-length pair is unavailable, report the paired heavy- and light-chain variable regions (VH and VL). The same candidate must supply exactly the two reference roles and match both SEQ IDs and both amino acid sequences. Sequence comparison ignores case and whitespace.
 
 Calculate both metrics overall and separately for chemical drugs and antibodies. Each publication contributes at most once to each metric.
 
 | Metric | Numerator | Denominator |
 |---|---|---|
-| Hit Rate@10 | Publications where at least one of the first 10 candidates matches the patent identity of the manually annotated molecule | All test publications in the group |
-| Structure Accuracy | Publications with at least one candidate that matches the annotated molecule’s patent identity and supplies the correct structure | Publications with an identity hit in the group |
+| Hit Rate@10 | Publications where at least one of the first 10 candidates matches the patent identity of the target molecule | All test publications in the group |
+| Structure Accuracy | Publications with at least one candidate that matches the target molecule’s patent identity and supplies the correct structure | Publications with an identity hit in the group |
 
 The corresponding output fields are `identity_hit_rate` and `structure_sequence_hit_rate`, respectively.
 
-For example, suppose 40 of 60 publications have an identity hit, and 20 of those have a matching candidate with the correct structure or annotated sequence pair. The rates are 40/60 (66.7%) and 20/40 (50%). A zero denominator gives `null`.
+A metric with a zero denominator is `null`.

@@ -2,96 +2,99 @@
 
 [PatentLSBench](../README.zh.md) · [English](README.md) | **简体中文**
 
-Chemical NER Bench 提供专利权利要求与说明书，用于**化学实体识别和结构归一化**。每条记录包含一份完整章节及所提供的实体参考答案。`test` split 可通过本仓库 [`data/test.jsonl`](data/test.jsonl) 或 [Hugging Face](https://huggingface.co/datasets/PatSnap/chemical-ner-bench/blob/main/README.zh.md) 获取。
+Chemical NER Bench 评测模型从专利文本中识别化学实体、定位名称并关联分子结构的能力。输入覆盖中文、英文、日文和韩文专利，主题包括药物制剂、晶型、联合用药和药物相互作用。
 
-## 数据集概览
+[JSONL 测试集](data/test.jsonl) · [Hugging Face V1.3](https://huggingface.co/datasets/PatSnap/chemical-ner-bench/blob/V1.3/README.zh.md) · [评测规则](../evaluation/chemical-ner/README.zh.md)
 
-| 项目 | V1.0 |
-| --- | ---: |
-| 专利公开号 | 11 |
-| 完整章节输入 | 22 |
-| 权利要求 / 说明书输入 | 11 / 11 |
-| 实体参考提及 | 6,334 |
+## 测试集 V1.3
 
-输入覆盖中文、英文、日文和韩文，中文包括繁体文本。每份权利要求或说明书独立作为输入；提及数、去重名称数和去重结构数分别计数。
+21 篇专利共 39 个章节。每条记录包含一份完整的权利要求书或说明书。同一名称在不同位置出现时，分别计为一次提及。
 
-## 数据字段
+| 章节 | 记录数 | 实体提及 | 含 SMILES | 含 InChIKey |
+| --- | ---: | ---: | ---: | ---: |
+| 权利要求书 | 18 | 653 | 392 | 390 |
+| 说明书 | 21 | 11,450 | 11,443 | 11,395 |
+| 合计 | 39 | 12,103 | 11,835 | 11,785 |
 
-| 记录字段 | 类型 | 含义 |
+## 记录字段
+
+| 字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `record_id` | string | 章节记录唯一标识 |
-| `publication_number` | string | 来源专利公开号 |
-| `language` | string | `CN`：中文；`CNT`：繁体中文；`EN`：英文；`JP`：日文；`KR`：韩文 |
-| `section` | string | `claim`（权利要求）或 `description`（说明书） |
-| `text` | string | 完整章节 HTML |
-| `ground_truth` | list[object] | 所提供的实体参考提及；空列表为 `[]` |
+| `record_id` | string | 章节的唯一标识 |
+| `publication_number` | string | 专利公开号 |
+| `language` | string | `CN` 中文、`CNT` 繁体中文、`EN` 英文、`JP` 日文、`KR` 韩文 |
+| `section` | string | `claim` 权利要求书、`description` 说明书 |
+| `text` | string | 完整章节的原始 HTML |
+| `ground_truth` | array | 实体级参考答案，每一项对应一处实体提及 |
 
-| 实体字段 | 类型 | 含义 |
+## 实体字段
+
+| 字段 | 类型 | 含义 |
 | --- | --- | --- |
-| `start`、`end` | integer | 在本条 `text` 中的起始位置（含）与结束位置（不含） |
-| `text` | string | 参考名称文本 |
-| `label` | string | `ChemicalCompound` 与 `compound` 表示同一化学实体类别 |
-| `smiles` | string | 所提供的 SMILES 参考；`""` 表示不可用 |
-| `inchikey` | string | 所提供的 InChIKey 参考；`""` 表示不可用 |
-| `mention_form` | string 或 null | 下表名称表达类型；null 表示无类型信息 |
+| `start` | integer | 实体在章节 HTML 中的起始位置，包含该位置 |
+| `end` | integer | 实体在章节 HTML 中的结束位置，不含该位置 |
+| `text` | string | 章节原始 HTML 中的实体片段，保留片段内的标签和空格 |
+| `label` | string | 化学实体，固定为 `ChemicalCompound` |
+| `smiles` | string | 分子结构的 SMILES 表示，空字符串表示没有可用的结构表示 |
+| `inchikey` | string | 分子结构的 InChIKey，空字符串表示没有可用的标识符 |
+| `mention_form` | string 或 null | 名称表达类型，`null` 表示未指定 |
 
-坐标从 0 开始，采用左闭右开的 Unicode 码点区间 `[start, end)`，直接索引**包含标签字符的原始 HTML 字符串**。参考名称可能包含 HTML 标签或首尾空白；去除标签或裁剪名称空白会改变坐标对应关系。
+`mention_form` 的取值包括 `SYSTEMATIC_NAME`（全称）、`TRIVIAL_COMMON_NAME`（俗名或通用名）、`UNAMBIGUOUS_ABBREVIATION`（含义明确的缩写）和 `UNAMBIGUOUS_FORMULA`（含义明确的结构简式）。
 
-| `mention_form` | 含义 |
-| --- | --- |
-| `SYSTEMATIC_NAME` | 全称或明确结构名称，包括 IUPAC 名称 |
-| `TRIVIAL_COMMON_NAME` | 化合物惯用名、药物通用名或指向单一成分的商品名 |
-| `UNAMBIGUOUS_ABBREVIATION` | 语境中身份明确的化学缩写，如 DMSO；不含研发代码和序列符号 |
-| `UNAMBIGUOUS_FORMULA` | 身份明确的结构简式或元素符号，如 CH3COOH、Cu |
-| `null` | 无名称表达类型信息 |
+## 原文与坐标
 
-## 快速读取
+`[start, end)` 对应章节 `text` 中从 0 开始、左闭右开的 Unicode 码点区间。HTML 标签、空白和转义字符均占用位置。`ground_truth[].text` 等于该区间的原始字符串。
 
-在仓库根目录使用 Python 标准库读取 JSONL：
+| 专利公开号 | 章节 | 区间 | 实体文本 |
+| --- | --- | --- | --- |
+| `US20100029721A1` | `description` | `[21729, 21745)` | `KHCO<sub>3</sub>` |
+
+## 读取测试集
+
+从仓库根目录读取 JSONL。每个章节独立输入模型，`ground_truth` 仅用于评测。
 
 ```python
 import json
 from pathlib import Path
 
 with Path("chemical-ner/data/test.jsonl").open(encoding="utf-8") as stream:
-    records = [json.loads(line) for line in stream if line.strip()]
+    records = [json.loads(line) for line in stream]
+
 input_fields = ("record_id", "publication_number", "language", "section", "text")
-model_input = {field: records[0][field] for field in input_fields}
-references = records[0]["ground_truth"]
-print(len(records))  # 22
+model_inputs = [{key: row[key] for key in input_fields} for row in records]
+references = {row["record_id"]: row["ground_truth"] for row in records}
+print(len(model_inputs))  # 39
 ```
 
-Hugging Face 提供 **V1.0** 版，配置为 `default`，split 为 `test`：
+Hugging Face 的 `default` 配置提供 `test` 划分。
 
 ```python
 from datasets import load_dataset
 
-records = load_dataset("PatSnap/chemical-ner-bench", split="test", revision="V1.0")
+records = load_dataset("PatSnap/chemical-ner-bench", split="test", revision="V1.3")
 model_inputs = records.select_columns([
     "record_id", "publication_number", "language", "section", "text"
 ])
 ```
 
-`ground_truth` 单独用于评价，不进入模型请求。
+## 评测
 
-## 评价与参考范围
-
-实体识别与结构归一化分别报告 Precision、Recall、F1，权利要求和说明书分别呈现。空参考列表不代表已确证负例，所提供的结构字段不能直接互换。匹配要求、参考覆盖和表示局限见[评价规则](../evaluation/chemical-ner/README.zh.md)。
+名称识别和结构归一化分别报告精确率、召回率和 F1。各项指标按权利要求书和说明书分列，详见[评测规则](../evaluation/chemical-ner/README.zh.md)。
 
 ## 许可证与免责声明
 
 代码和项目文档采用 [MIT 许可证](../LICENSE)。本数据集、标注及配套附件采用 [CC BY-NC 4.0](../LICENSE.data)。
 
-数据集及相关输出可能存在错误或遗漏，不构成法律、专利、医疗或监管意见，也不构成专业认证。在依赖这些材料前，应进行审查与验证；详见[完整免责声明](../DISCLAIMER.zh.md)。
+数据集及相关输出可能存在错误或遗漏，不构成法律、专利、医疗或监管意见，也不构成专业认证。在依赖这些材料前，应进行审查与验证。详见[完整免责声明](../DISCLAIMER.zh.md)。
 
 ## 引用
 
 ```bibtex
 @dataset{patsnap_chemical_ner_bench_2026,
-  title   = {Chemical NER Bench},
-  author  = {PatSnap},
-  year    = {2026},
-  version = {1.0},
-  url     = {https://huggingface.co/datasets/PatSnap/chemical-ner-bench}
+  title = {Chemical NER Bench},
+  author = {{PatSnap}},
+  year = {2026},
+  version = {1.3},
+  url = {https://huggingface.co/datasets/PatSnap/chemical-ner-bench}
 }
 ```

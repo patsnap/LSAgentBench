@@ -2,96 +2,99 @@
 
 [PatentLSBench](../README.md) · **English** | [简体中文](README.zh.md)
 
-Chemical NER Bench provides patent claims and descriptions for **chemical entity recognition and structure normalization**. Each record contains one complete section and its supplied entity references. The `test` split is available in [`data/test.jsonl`](data/test.jsonl) and on [Hugging Face](https://huggingface.co/datasets/PatSnap/chemical-ner-bench).
+Chemical NER Bench evaluates how well models identify chemical names in patent text, locate each mention and link it to a molecular structure. The patents cover pharmaceutical formulations, crystalline forms, combination therapies and drug interactions in Chinese, English, Japanese and Korean.
 
-## Dataset overview
+[JSONL test set](data/test.jsonl) · [Hugging Face V1.3](https://huggingface.co/datasets/PatSnap/chemical-ner-bench/tree/V1.3) · [Evaluation](../evaluation/chemical-ner/README.md)
 
-| Property | V1.0 |
-| --- | ---: |
-| Patent publication numbers | 11 |
-| Complete section inputs | 22 |
-| Claims / description inputs | 11 / 11 |
-| Entity-reference mentions | 6,334 |
+## Test set V1.3
 
-Inputs cover Chinese, English, Japanese and Korean, including Traditional Chinese. Each claim or description section is an independent input; mention, distinct-name and distinct-structure counts are different units.
+The test set contains 39 sections from 21 patents. Each record contains the full set of claims or the full description from one patent. Repeated occurrences of a name count as separate mentions.
 
-## Data fields
+| Section | Records | Mentions | With SMILES | With InChIKey |
+| --- | ---: | ---: | ---: | ---: |
+| Claims | 18 | 653 | 392 | 390 |
+| Description | 21 | 11,450 | 11,443 | 11,395 |
+| Total | 39 | 12,103 | 11,835 | 11,785 |
 
-| Record field | Type | Meaning |
+## Record fields
+
+| Field | Type | Meaning |
 | --- | --- | --- |
-| `record_id` | string | Unique section-record identifier |
-| `publication_number` | string | Source patent publication number |
-| `language` | string | `CN`: Chinese; `CNT`: Traditional Chinese; `EN`: English; `JP`: Japanese; `KR`: Korean |
-| `section` | string | `claim` or `description` |
-| `text` | string | Complete section HTML |
-| `ground_truth` | list[object] | Supplied entity-reference mentions; an empty list is `[]` |
+| `record_id` | string | Unique section identifier |
+| `publication_number` | string | Patent publication number |
+| `language` | string | `CN` Chinese, `CNT` Traditional Chinese, `EN` English, `JP` Japanese, `KR` Korean |
+| `section` | string | `claim` for the claims section or `description` for the description |
+| `text` | string | Original HTML of the complete section |
+| `ground_truth` | array | Reference entities, one entry per mention |
 
-| Entity field | Type | Meaning |
+## Entity fields
+
+| Field | Type | Meaning |
 | --- | --- | --- |
-| `start`, `end` | integer | Inclusive start and exclusive end in the record's `text` |
-| `text` | string | Reference name text |
-| `label` | string | `ChemicalCompound` and `compound` denote the same chemical-entity category |
-| `smiles` | string | Supplied SMILES reference; `""` means unavailable |
-| `inchikey` | string | Supplied InChIKey reference; `""` means unavailable |
-| `mention_form` | string or null | Name-form category below; null means no category information |
+| `start` | integer | Inclusive start offset in the section HTML |
+| `end` | integer | Exclusive end offset in the section HTML |
+| `text` | string | Exact substring of the section HTML, including markup and whitespace within the span |
+| `label` | string | The single chemical entity class, `ChemicalCompound` |
+| `smiles` | string | SMILES representation of the molecular structure, or an empty string when unavailable |
+| `inchikey` | string | InChIKey for the molecular structure, or an empty string when unavailable |
+| `mention_form` | string or null | Name form, or `null` when unspecified |
 
-Offsets are zero-based, half-open Unicode code-point intervals `[start, end)` in the **original HTML string, including markup characters**. Reference names can contain markup or surrounding whitespace. Removing HTML or trimming names changes coordinate alignment.
+The values of `mention_form` are `SYSTEMATIC_NAME` (full chemical name), `TRIVIAL_COMMON_NAME` (trivial or common name), `UNAMBIGUOUS_ABBREVIATION` (unambiguous abbreviation) and `UNAMBIGUOUS_FORMULA` (unambiguous condensed structural formula).
 
-| `mention_form` | Meaning |
-| --- | --- |
-| `SYSTEMATIC_NAME` | Full or explicit structural name, including IUPAC names |
-| `TRIVIAL_COMMON_NAME` | Common chemical name, generic drug name or single-ingredient trade name |
-| `UNAMBIGUOUS_ABBREVIATION` | Chemical abbreviation unambiguous in context, such as DMSO; excludes development codes and sequence symbols |
-| `UNAMBIGUOUS_FORMULA` | Unambiguous condensed structural formula or element symbol, such as CH3COOH or Cu |
-| `null` | No name-form category information |
+## Source text and offsets
 
-## Quick start
+`[start, end)` is a zero-based interval of Unicode code points in the section `text`. It includes the start and excludes the end. HTML tags, whitespace and character references count toward the offsets. Each `ground_truth[].text` is the exact substring at those offsets.
 
-Read the JSONL from the repository root using Python's standard library:
+| Patent publication | Section | Interval | Mention text |
+| --- | --- | --- | --- |
+| `US20100029721A1` | `description` | `[21729, 21745)` | `KHCO<sub>3</sub>` |
+
+## Load the test set
+
+Read the JSONL file from the repository root. Send each section to the model independently and reserve `ground_truth` for evaluation.
 
 ```python
 import json
 from pathlib import Path
 
 with Path("chemical-ner/data/test.jsonl").open(encoding="utf-8") as stream:
-    records = [json.loads(line) for line in stream if line.strip()]
+    records = [json.loads(line) for line in stream]
+
 input_fields = ("record_id", "publication_number", "language", "section", "text")
-model_input = {field: records[0][field] for field in input_fields}
-references = records[0]["ground_truth"]
-print(len(records))  # 22
+model_inputs = [{key: row[key] for key in input_fields} for row in records]
+references = {row["record_id"]: row["ground_truth"] for row in records}
+print(len(model_inputs))  # 39
 ```
 
-Hugging Face provides version **V1.0** in the `default` configuration and `test` split:
+The `default` configuration on Hugging Face provides the `test` split.
 
 ```python
 from datasets import load_dataset
 
-records = load_dataset("PatSnap/chemical-ner-bench", split="test", revision="V1.0")
+records = load_dataset("PatSnap/chemical-ner-bench", split="test", revision="V1.3")
 model_inputs = records.select_columns([
     "record_id", "publication_number", "language", "section", "text"
 ])
 ```
 
-Keep `ground_truth` separate from model requests.
+## Evaluation
 
-## Evaluation and reference scope
-
-Report entity-recognition and structure-normalization precision, recall and F1 separately, with claims and description results separated. Empty reference lists are not certified negatives, and supplied structure fields are not interchangeable. See the [evaluation rules](../evaluation/chemical-ner/README.md) for matching, reference coverage and representation limits.
+Report precision, recall and F1 for name recognition and structure normalization, with separate results for claims and descriptions. See the [evaluation criteria](../evaluation/chemical-ner/README.md).
 
 ## License and Disclaimer
 
 Code and project documentation use the [MIT License](../LICENSE). This dataset, its annotations and accompanying assets use [CC BY-NC 4.0](../LICENSE.data).
 
-The dataset and related outputs may contain errors or omissions and do not constitute legal, patent, medical or regulatory advice or professional certification. Review and validate them before relying on them; see the [full disclaimer](../DISCLAIMER.md).
+The dataset and related outputs may contain errors or omissions and do not constitute legal, patent, medical or regulatory advice or professional certification. Review and validate them before relying on them. See the [full disclaimer](../DISCLAIMER.md).
 
 ## Citation
 
 ```bibtex
 @dataset{patsnap_chemical_ner_bench_2026,
-  title   = {Chemical NER Bench},
-  author  = {PatSnap},
-  year    = {2026},
-  version = {1.0},
-  url     = {https://huggingface.co/datasets/PatSnap/chemical-ner-bench}
+  title = {Chemical NER Bench},
+  author = {{PatSnap}},
+  year = {2026},
+  version = {1.3},
+  url = {https://huggingface.co/datasets/PatSnap/chemical-ner-bench}
 }
 ```

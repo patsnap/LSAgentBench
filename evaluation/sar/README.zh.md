@@ -1,14 +1,14 @@
-# SAR 评价 V1.0
+# SAR 评测 V1.0
 
 [English](README.md) | **简体中文**
 
-[任务与预测格式](../../sar/README.zh.md#任务指令) · [64条原子判据](RUBRIC.zh.md)
+[任务与预测格式](../../sar/README.zh.md#任务指令) · [64 条判据](RUBRIC.zh.md)
 
-评估器每次处理一篇专利：读取严格 JSON 预测，根据已按来源复核的对应关系固定一对一匹配，再评价字段和溯源；不调用模型。响应格式错误抛出 ValueError；报告时保留失败输入，不静默缩小参考分母。语义复核需要独立验证与裁决，所附行为测试不证明 LLM Judge 准确率。
+评分器按专利读取 JSON 预测，根据来源证据确定测量记录的一对一对应关系，分别评测内容和证据位置。评分器不调用模型。语义判定需要独立验证和裁决。格式错误会触发 `ValueError`，失败输入仍计入报告的参考范围。
 
 ## 运行
 
-已在 Python 3.11 验证。在仓库根目录执行：
+使用 Python 3.11，从仓库根目录运行以下命令。
 
 ```bash
 pip install -r evaluation/sar/requirements.txt
@@ -16,7 +16,7 @@ cd evaluation/sar
 python -m unittest -v test_evaluate
 ```
 
-使用同一篇专利的 PDF 和参考。对应、字段复核及证据文件按 [Rubric](RUBRIC.zh.md) 生成，不是提交给被测系统的参考答案。
+PDF 和参考记录来自同一篇专利。对应关系、字段判定和证据文件遵循[评分判据](RUBRIC.zh.md)，仅供评分器使用。
 
 ```python
 import json
@@ -46,10 +46,10 @@ print(json.dumps(report, ensure_ascii=False, indent=2))
 
 ## 结果
 
-公开入口只有 `read_predictions`、`match_records`、`score_records`。化学一致性、字段适用性和计数在评分内部统一处理；无效分子图保留在所属测量中，不会从预测分母消失。
+`read_predictions` 读取预测，`match_records` 匹配测量记录，`score_records` 计算指标。含无效分子图的测量仍计入预测总数。
 
-`matched_pairs` 给出判定，`chemical_errors` 给出逐条化学诊断。对应、字段或未匹配预测仍需复核时，状态为 `pending_adjudication`，`metrics` 为 `null`。参考外可能正确的测量不能直接计错；完整位置框未命中已公布参考时也先保留未决；来源明确证实错误可以裁决，正确的另一次出现须补充经核验的参考几何后重新匹配。必要时按来源修订参考或复核，不为得到分数而强行裁决。
+`matched_pairs` 列出匹配判定，`chemical_errors` 列出逐项化学诊断。对应关系、字段或未匹配预测仍需裁决时，状态为 `pending_adjudication`，`metrics` 为 `null`。参考以外的测量或位置可能有效，须依据专利原文判定。若证据位于另一处，需核实其位置并重新匹配。
 
-裁决完成后，`metrics.fields` 分别报告8个内容和2个溯源字段的 TP/FP/FN、P/R/F1；`metrics.record` 报告全部适用内容字段的联合正确性。双方缺失为不适用，不产生 TP；分母为0的比例返回 `null`，保留计数。跨专利微汇总先累加 TP/FP/FN 再计算比例。它们是字段/记录指标，不是64条判据的加总分。
+`metrics.fields` 分别报告 8 个内容字段和 2 个溯源字段的 TP、FP、FN、精确率、召回率和 F1。`metrics.record` 衡量一条记录的所有适用内容字段是否同时正确。预测与参考均缺失的字段不计分。分母为零时保留计数，相应比率为 `null`。跨专利微平均先累加 TP、FP 和 FN，再计算各项指标。
 
-数据和参考采用 [CC BY-NC 4.0](../../LICENSE.data)，代码和文档采用 [MIT](../../LICENSE)；见[免责声明](../../DISCLAIMER.zh.md)。
+数据和参考采用 [CC BY-NC 4.0](../../LICENSE.data)，代码和文档采用 [MIT](../../LICENSE)。见[免责声明](../../DISCLAIMER.zh.md)。

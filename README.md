@@ -6,56 +6,41 @@
 
 **English** | [简体中文](README.zh.md)
 
-**A Patent-Grounded Benchmark for Life Science Models and Agents**
+**Life science patent benchmarks for models and AI agents**
 
-PatentLSBench evaluates large language models and AI agents on life-science tasks grounded in patent evidence.
+A patent may name a compound in a claim, depict its structure in a drawing and refer to it by number in an assay table. PatentLSBench evaluates how well models connect these pieces of evidence and how agents use them to prioritize drug candidates and answer research questions.
 
-[GitHub](https://github.com/patsnap/PatentLSBench) | [🤗 Chemical NER](https://huggingface.co/datasets/PatSnap/chemical-ner-bench) | [🤗 Chemical OCSR](https://huggingface.co/datasets/PatSnap/chemical-ocsr-bench) | [🤗 SAR](https://huggingface.co/datasets/PatSnap/sar-bench) | [🤗 LCA](https://huggingface.co/datasets/PatSnap/lca-bench)
+[🤗 Chemical NER](https://huggingface.co/datasets/PatSnap/chemical-ner-bench) · [🤗 Chemical OCSR](https://huggingface.co/datasets/PatSnap/chemical-ocsr-bench) · [🤗 SAR](https://huggingface.co/datasets/PatSnap/sar-bench) · [🤗 LCA](https://huggingface.co/datasets/PatSnap/lca-bench)
 
-## Evaluation tasks
+## Multimodal recognition
 
-| Task | Input | Output | Release and resources |
-| --- | --- | --- | --- |
-| [Chemical NER](chemical-ner/README.md) | Patent claims or description text | Chemical entities and associated molecular structures | Released · [Test data](chemical-ner/data/test.jsonl) |
-| [Chemical OCSR](chemical-ocsr/README.md) | Chemical structure image or single-page PDF | Molecular structures; PDF mode also includes chemical-region boxes | Released · [Test data](chemical-ocsr/data/test.jsonl) |
-| [LCA](lca/) | One complete composition-of-matter patent PDF | Ranked candidate molecules with patent identifiers and corresponding structures or sequences | Released · [Test data](lca/data/test.jsonl) |
-| [SAR](sar/README.md) | Single complete patent PDF | Activity measurements linked to representative complete small-molecule structures and separate evidence locations | Released · [Test data](sar/data/test.jsonl) |
-| [LS Research](ls-research/) | Research question | Answer or report with source citations | Planned: end of December 2026 |
+| Task | Patent input | Expected output |
+| --- | --- | --- |
+| [Chemical NER](chemical-ner/) | The full set of claims or the full description from one patent | Chemical names, their positions in the text and the corresponding molecular structures |
+| [Chemical OCSR](chemical-ocsr/) | A cropped structure drawing or a single PDF page | Molecular structures for both input types, plus bounding boxes for chemical regions on full pages |
+| [SAR](sar/) | A complete patent PDF with activity measurements and structure drawings | Each measurement linked to its experimental context, representative small-molecule structure and separate evidence locations for the activity and structure |
 
-## Datasets
+## Scenario-based evaluation
 
-Chemical NER, Chemical OCSR and SAR provide datasets on GitHub and Hugging Face, with the same core records, references and source assets. Hugging Face also provides Parquet views, with each dataset maintained in a separate repository.
+| Task | Application | Expected output |
+| --- | --- | --- |
+| [LCA](lca/) | Prioritize drug candidates using evidence from a single composition-of-matter patent | Ranked candidates with identifiers from the patent and chemical structures or antibody sequences. Scoring covers the top 10. |
+| **LS Research** | Synthesize evidence from multiple sources to answer a life science research question | An answer or report with citations linking key findings to their sources |
 
-- **Chemical NER V1.0:** 11 patent publications, 22 complete claim or description inputs and 6,334 entity reference mentions, covering Chinese, English, Japanese and Korean.
-- **Chemical OCSR V1.0:** 50 single-page raster PDFs, 536 annotated chemical regions, 277 MOL references and 272 paired SMILES/InChIKey references.
-- **SAR V1.0:** 30 complete patent PDFs, 2,672 activity-reference records and 410 distinct reference InChIKeys, with 15 Chinese and 15 English PDFs.
-- **LCA V1.0:** 60 composition-of-matter patents, covering 30 chemical drugs and 30 antibodies.
+## Test sets
 
-Molecular recognition evaluation in the current OCSR release is limited to complete chemical structures with applicable reference identifiers. Layout evaluation also covers noncomplete structures.
+| Dataset | Coverage | References |
+| --- | --- | --- |
+| [Chemical NER V1.3](chemical-ner/data/test.jsonl) | 21 patents in Chinese, English, Japanese and Korean · 39 sections (18 claims sections and 21 descriptions) | 12,103 mentions, including 11,835 with SMILES and 11,785 with InChIKey |
+| [Chemical OCSR V1.0](chemical-ocsr/data/test.jsonl) | 50 single-page raster PDFs | 536 chemical regions, 277 MOL files and 272 SMILES/InChIKey pairs |
+| [SAR V1.0](sar/data/test.jsonl) | 30 complete patents · 15 in Chinese and 15 in English | 2,672 activity records and 410 distinct InChIKeys |
+| [LCA V1.0](lca/data/test.jsonl) | 60 patents · 30 for chemical drugs and 30 for antibodies | Patent identifiers and structures or sequences of candidates that advanced in development |
 
 ## Evaluation
 
-[Chemical NER](evaluation/chemical-ner/README.md) · [Chemical OCSR](evaluation/chemical-ocsr/README.md) · [SAR](evaluation/sar/README.md) · [LCA](lca/evaluation/README.md)
+[Chemical NER](evaluation/chemical-ner/) · [Chemical OCSR](evaluation/chemical-ocsr/) · [SAR](evaluation/sar/) · [LCA](lca/evaluation/)
 
-GitHub maintains task instructions, evaluation rules and necessary code. Hugging Face provides datasets and attachments.
-
-Reports identify the evaluated system, dataset/reference revision, matching or rubric criteria, counting units, reference coverage and adjudication of unresolved cases. Compare models or agents using consistent task materials, evidence scope, information cutoff, permitted tools and execution budgets. Report each task separately; PatentLSBench defines no cross-task overall score.
-
-## Planned releases
-
-| Planned date | Release |
-| --- | --- |
-| End of December 2026 | Open-source release of the LS Research dataset |
-| End of December 2026 | Publication of a technical report or paper |
-| End of December 2026 | OCSR recognition evaluation for fragments and Markush cores |
-| End of December 2026 | Release of manually reviewed OCSR classification labels |
-| End of March 2027 | OCSR evaluation for more complete Markush structure recognition, including explicit R-group definitions, linkage paths and constraints |
-
-## Capability expansion
-
-The current SAR release covers complete-structure small-molecule SAR. Future releases will extend to macromolecular SAR and more balanced dataset dimensions.
-
-PatentLSBench will expand to integrated chemical-information workflows, sequence and modification profiling, macromolecule sequence–activity evidence, competitive landscape and asset comparison, and agent execution behavior.
+Each task has its own scores. Reports specify the system, dataset version, scoring unit, reference coverage and matching criteria. Compare systems using the same evidence, information cutoff, tools and execution budget.
 
 ## Citation
 
@@ -72,6 +57,6 @@ PatentLSBench will expand to integrated chemical-information workflows, sequence
 
 Code and project documentation are licensed under the [MIT License](LICENSE). Datasets, annotations and accompanying assets are released under [CC BY-NC 4.0](LICENSE.data).
 
-PatentLSBench materials and related outputs may contain errors or omissions and do not constitute legal, patent, medical or regulatory advice or professional certification. Users must review and validate them before relying on them, ensure they have the necessary rights to process materials, and comply with applicable licenses and access terms; see the [full disclaimer](DISCLAIMER.md).
+PatentLSBench materials and related outputs may contain errors or omissions and do not constitute legal, patent, medical or regulatory advice or professional certification. Users must review and validate them before relying on them, ensure they have the necessary rights to process materials, and comply with applicable licenses and access terms. See the [full disclaimer](DISCLAIMER.md).
 
 Copyright (c) 2026 PatSnap.

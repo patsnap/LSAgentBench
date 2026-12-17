@@ -2,7 +2,9 @@
 
 [PatentLSBench](../README.md) · **English** | [简体中文](README.zh.md)
 
-SAR Bench evaluates activity extraction and association with representative complete small-molecule structures from a single complete patent PDF. **V1.0** excludes Markush structures, fragments and indeterminate molecules from molecular identity evaluation. Preserve full combination-treatment context; macromolecular co-treatment identities are outside the current metric. Future coverage includes macromolecular SAR and more balanced dimensions.
+SAR Bench evaluates how well models extract structure–activity relationships from a complete patent PDF. Each measurement links an activity value and its experimental conditions to a representative small-molecule structure. Activity and structure evidence have separate locations in the patent.
+
+Molecular identity scoring covers complete, unambiguous small-molecule structures. Combination treatments retain their full experimental context. Macromolecular co-treatments, Markush structures, fragments and indeterminate structures are outside the molecular identity metric.
 
 [Test data](data/test.jsonl) · [Hugging Face](https://huggingface.co/datasets/PatSnap/sar-bench) · [Evaluation code](../evaluation/sar/README.md) · [Detailed criteria](../evaluation/sar/RUBRIC.md)
 
@@ -17,15 +19,15 @@ SAR Bench evaluates activity extraction and association with representative comp
 
 ## Data format
 
-Each line in `data/test.jsonl` is one patent. `record_id`, `publication_number` and `language` identify the record; `pdf_path` is relative to this `sar/` directory. `pdf_sha256`, `pdf_bytes` and `pdf_page_count` describe that exact input. `ground_truth` is evaluator-only reference data.
+Each line in `data/test.jsonl` is one patent. `record_id`, `publication_number` and `language` identify the record. `pdf_path` is relative to this `sar/` directory. `pdf_sha256`, `pdf_bytes` and `pdf_page_count` describe that exact input. `ground_truth` is evaluator-only reference data.
 
-The eight content fields are `SubstanceCode` (tested entity), `Indicator` (endpoint), `Value` (text retaining comparators, ranges and uncertainty), `Unit`, `ExperimentalModel`, `ExperimentalTarget`, `ExperimentalMethod` and `structures[].inchikey`. Each activity has an `activity_id`. `names` preserves source names and positions; `structures[].occurrences` binds each location to its molecular identity. A structure list does not define AND/OR or an exhaustive combination composition.
+The eight content fields are `SubstanceCode` (tested entity), `Indicator` (endpoint), `Value` (text retaining comparators, ranges and uncertainty), `Unit`, `ExperimentalModel`, `ExperimentalTarget`, `ExperimentalMethod` and `structures[].inchikey`. Each activity has an `activity_id`. `names` preserves source names and positions. `structures[].occurrences` binds each location to its molecular identity. The source text determines whether structures represent alternatives or components of a combination. A list can be incomplete.
 
-`Activity_position` contains activity evidence; `structures[].occurrences` contains structure evidence. `pageIndex` is the zero-based physical page of the supplied PDF. `bbox` is normalized `[x_min,y_min,x_max,y_max]` with a top-left origin. Activity boxes usually cover a table, paragraph or figure; several measurements can share one source region. This is not cell-level localization. Name references may be page-only (`bbox:null`). Missing scalars use `null` and missing lists use `[]`. Molecular references are InChIKeys; this release has no SMILES/MOL Gold files.
+`Activity_position` contains activity evidence. `structures[].occurrences` contains structure evidence. `pageIndex` is the zero-based physical page of the supplied PDF. `bbox` is normalized `[x_min,y_min,x_max,y_max]` with a top-left origin. Activity boxes usually cover a table, paragraph or figure. Several measurements can share one source region. Name references may be page-only (`bbox:null`). Missing scalars use `null` and missing lists use `[]`. Molecular references use InChIKeys.
 
 ## Use the data
 
-Run from the repository root:
+Read the input path and reference records from the repository root.
 
 ```python
 import json
@@ -39,14 +41,14 @@ references = records[0]["ground_truth"]
 
 ## Task instruction
 
-Supply one complete PDF and instruct the evaluated system to:
+Each input is one complete patent PDF. The following rules apply to each measurement.
 
 - Extract all in-scope activity measurements, retaining distinct tested entities, groups, endpoints, time points and table columns.
-- Associate each measurement with source-supported complete small-molecule representatives. Preserve combination and co-treatment context; antibody or other macromolecular identities are outside this molecular target.
+- Associate each measurement with source-supported complete small-molecule representatives. Preserve combination and co-treatment context. Molecular identity scoring covers complete small molecules only.
 - Preserve value comparators, ranges, qualitative categories and uncertainty, plus the system, target and method details needed to distinguish measurements.
-- Return full Standard InChIKeys and optionally source-supported isomeric SMILES. Both must agree when supplied together; a complete SMILES-only graph may be converted to its standard Key, without scoring SMILES as a ninth field. Do not invent identities, instantiate R groups, strip salts by default or infer unspecified stereochemistry.
-- Supply separate activity and structure locations. Activity boxes cover the source table/continuation, paragraph or figure; `value_source` identifies the actual row, column, group or time point. Use physical PDF page indices and normalized boxes.
-- Return strict JSON in the following shape. Activity text fields, SMILES and InChIKeys are nonempty strings or `null`; page indices are integers or `null`, boxes are four-number arrays or `null`, and missing lists are `[]`. Null values illustrate the carrier; actual results contain source-supported content. Return no Markdown fences, prose, duplicate keys, NaN or Infinity. Do not access evaluation references.
+- Return full Standard InChIKeys and optionally source-supported isomeric SMILES. Both must agree when supplied together. A complete SMILES-only graph may be converted to its standard Key, without scoring SMILES as a ninth field. Do not invent identities, instantiate R groups, strip salts by default or infer unspecified stereochemistry.
+- Supply separate activity and structure locations. Activity boxes cover the source table/continuation, paragraph or figure. `value_source` identifies the actual row, column, group or time point. Use physical PDF page indices and normalized boxes.
+- Return strict JSON in the following shape. Activity text fields, SMILES and InChIKeys are nonempty strings or `null`. Page indices are integers or `null`, boxes are four-number arrays or `null`, and missing lists are `[]`. Each value must have support in the source patent. Return no Markdown fences, prose, duplicate keys, NaN or Infinity. Do not access evaluation references.
 
 ```json
 {
@@ -81,7 +83,7 @@ Supply one complete PDF and instruct the evaluated system to:
 }
 ```
 
-Keep chemical candidates on their own measurement. Repeated occurrences retain their own page and box; never splice locations from different occurrences. Return `{"items":[]}` when no in-scope measurement is extracted.
+Keep chemical candidates on their own measurement. Repeated occurrences retain their own page and box. Never splice locations from different occurrences. Return `{"items":[]}` when no in-scope measurement is extracted.
 
 ## Evaluation
 
@@ -89,7 +91,7 @@ Report the eight content fields, joint correctness across applicable fields and 
 
 ## License and Disclaimer
 
-Code and documentation use [MIT](../LICENSE); data, annotations and assets use [CC BY-NC 4.0](../LICENSE.data). Materials may contain errors or omissions and do not constitute legal, patent, medical or regulatory advice. Review and validate them before relying on them; see the [full disclaimer](../DISCLAIMER.md).
+Code and documentation use [MIT](../LICENSE). Data, annotations and assets use [CC BY-NC 4.0](../LICENSE.data). Materials may contain errors or omissions and do not constitute legal, patent, medical or regulatory advice. Review and validate them before relying on them. See the [full disclaimer](../DISCLAIMER.md).
 
 ## Citation
 
