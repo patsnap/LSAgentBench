@@ -4,17 +4,17 @@
 
 Chemical NER Bench 评测模型从专利文本中识别化学实体、定位名称并关联分子结构的能力。输入覆盖中文、英文、日文和韩文专利，主题包括药物制剂、晶型、联合用药和药物相互作用。
 
-[JSONL 测试集](data/test.jsonl) · [Hugging Face V1.3](https://huggingface.co/datasets/PatSnap/chemical-ner-bench/blob/V1.3/README.zh.md) · [评测规则](../evaluation/chemical-ner/README.zh.md)
+[JSONL 测试集](data/test.jsonl) · [Hugging Face V1.4](https://huggingface.co/datasets/PatSnap/chemical-ner-bench/blob/V1.4/README.zh.md) · [评测规则](../evaluation/chemical-ner/README.zh.md)
 
-## 测试集 V1.3
+## 测试集 V1.4
 
 21 篇专利共 39 个章节。每条记录包含一份完整的权利要求书或说明书。同一名称在不同位置出现时，分别计为一次提及。
 
 | 章节 | 记录数 | 实体提及 | 含 SMILES | 含 InChIKey |
 | --- | ---: | ---: | ---: | ---: |
-| 权利要求书 | 18 | 653 | 392 | 390 |
-| 说明书 | 21 | 11,450 | 11,443 | 11,395 |
-| 合计 | 39 | 12,103 | 11,835 | 11,785 |
+| 权利要求书 | 18 | 674 | 394 | 392 |
+| 说明书 | 21 | 11,496 | 11,477 | 11,429 |
+| 合计 | 39 | 12,170 | 11,871 | 11,821 |
 
 ## 记录字段
 
@@ -71,7 +71,7 @@ Hugging Face 的 `default` 配置提供 `test` 划分。
 ```python
 from datasets import load_dataset
 
-records = load_dataset("PatSnap/chemical-ner-bench", split="test", revision="V1.3")
+records = load_dataset("PatSnap/chemical-ner-bench", split="test", revision="V1.4")
 model_inputs = records.select_columns([
     "record_id", "publication_number", "language", "section", "text"
 ])
@@ -94,7 +94,7 @@ model_inputs = records.select_columns([
   title = {Chemical NER Bench},
   author = {{PatSnap}},
   year = {2026},
-  version = {1.3},
+  version = {1.4},
   url = {https://huggingface.co/datasets/PatSnap/chemical-ner-bench}
 }
 ```

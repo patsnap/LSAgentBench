@@ -1,4 +1,4 @@
-# Chemical NER evaluation · V1.3
+# Chemical NER evaluation · V1.4
 
 [Dataset](../../chemical-ner/README.md) · **English** | [简体中文](README.zh.md)
 
@@ -11,11 +11,11 @@ Evaluate each `claim` or `description` record independently. Model inputs includ
 | Unit | Claims | Descriptions | Total |
 | --- | ---: | ---: | ---: |
 | Complete sections | 18 | 21 | 39 |
-| Chemical entity mentions | 653 | 11,450 | 12,103 |
-| Mentions with SMILES | 392 | 11,443 | 11,835 |
-| Mentions with InChIKey | 390 | 11,395 | 11,785 |
+| Chemical entity mentions | 674 | 11,496 | 12,170 |
+| Mentions with SMILES | 394 | 11,477 | 11,871 |
+| Mentions with InChIKey | 392 | 11,429 | 11,821 |
 
-- **Name recognition** covers all 12,103 mentions of class `ChemicalCompound`, including the 50 with SMILES only and the 268 with neither structure field populated.
+- **Name recognition** covers all 12,170 mentions of class `ChemicalCompound`, including the 50 with SMILES only and the 299 with neither structure field populated.
 - **Span matching** uses zero-based Unicode code point offsets in the original section HTML. Each `ground_truth[].text` equals `text[start:end]`, including all markup and whitespace in the half-open interval `[start, end)`.
 - **Structure normalization** uses mentions with a nonempty reference for the selected field. Match the full supplied `inchikey` for InChIKey metrics. Mentions with SMILES alone are eligible for SMILES metrics only.
 

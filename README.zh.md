@@ -31,7 +31,7 @@
 
 | 数据集 | 输入规模 | 参考答案 |
 | --- | --- | --- |
-| [Chemical NER V1.3](chemical-ner/data/test.jsonl) | 中、英、日、韩文专利共 21 篇，39 个章节（18 份权利要求书、21 份说明书） | 12,103 处实体提及，其中 11,835 处有 SMILES，11,785 处有 InChIKey |
+| [Chemical NER V1.4](chemical-ner/data/test.jsonl) | 中、英、日、韩文专利共 21 篇，39 个章节（18 份权利要求书、21 份说明书） | 12,170 处实体提及，其中 11,871 处有 SMILES，11,821 处有 InChIKey |
 | [Chemical OCSR V1.0](chemical-ocsr/data/test.jsonl) | 50 份单页栅格 PDF | 536 个化学区域、277 份 MOL 文件、272 对 SMILES 与 InChIKey |
 | [SAR V1.0](sar/data/test.jsonl) | 30 篇完整专利，中文和英文各 15 篇 | 2,672 条活性记录、410 个不同的 InChIKey |
 | [LCA V1.0](lca/data/test.jsonl) | 60 篇专利，化药和抗体各 30 篇 | 实际进入后续研发的分子在专利中的标识及对应结构或序列 |

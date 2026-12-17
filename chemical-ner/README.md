@@ -4,17 +4,17 @@
 
 Chemical NER Bench evaluates how well models identify chemical names in patent text, locate each mention and link it to a molecular structure. The patents cover pharmaceutical formulations, crystalline forms, combination therapies and drug interactions in Chinese, English, Japanese and Korean.
 
-[JSONL test set](data/test.jsonl) · [Hugging Face V1.3](https://huggingface.co/datasets/PatSnap/chemical-ner-bench/tree/V1.3) · [Evaluation](../evaluation/chemical-ner/README.md)
+[JSONL test set](data/test.jsonl) · [Hugging Face V1.4](https://huggingface.co/datasets/PatSnap/chemical-ner-bench/tree/V1.4) · [Evaluation](../evaluation/chemical-ner/README.md)
 
-## Test set V1.3
+## Test set V1.4
 
 The test set contains 39 sections from 21 patents. Each record contains the full set of claims or the full description from one patent. Repeated occurrences of a name count as separate mentions.
 
 | Section | Records | Mentions | With SMILES | With InChIKey |
 | --- | ---: | ---: | ---: | ---: |
-| Claims | 18 | 653 | 392 | 390 |
-| Description | 21 | 11,450 | 11,443 | 11,395 |
-| Total | 39 | 12,103 | 11,835 | 11,785 |
+| Claims | 18 | 674 | 394 | 392 |
+| Description | 21 | 11,496 | 11,477 | 11,429 |
+| Total | 39 | 12,170 | 11,871 | 11,821 |
 
 ## Record fields
 
@@ -71,7 +71,7 @@ The `default` configuration on Hugging Face provides the `test` split.
 ```python
 from datasets import load_dataset
 
-records = load_dataset("PatSnap/chemical-ner-bench", split="test", revision="V1.3")
+records = load_dataset("PatSnap/chemical-ner-bench", split="test", revision="V1.4")
 model_inputs = records.select_columns([
     "record_id", "publication_number", "language", "section", "text"
 ])
@@ -94,7 +94,7 @@ The dataset and related outputs may contain errors or omissions and do not const
   title = {Chemical NER Bench},
   author = {{PatSnap}},
   year = {2026},
-  version = {1.3},
+  version = {1.4},
   url = {https://huggingface.co/datasets/PatSnap/chemical-ner-bench}
 }
 ```

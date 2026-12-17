@@ -31,7 +31,7 @@ A patent may name a compound in a claim, depict its structure in a drawing and r
 
 | Dataset | Coverage | References |
 | --- | --- | --- |
-| [Chemical NER V1.3](chemical-ner/data/test.jsonl) | 21 patents in Chinese, English, Japanese and Korean · 39 sections (18 claims sections and 21 descriptions) | 12,103 mentions, including 11,835 with SMILES and 11,785 with InChIKey |
+| [Chemical NER V1.4](chemical-ner/data/test.jsonl) | 21 patents in Chinese, English, Japanese and Korean · 39 sections (18 claims sections and 21 descriptions) | 12,170 mentions, including 11,871 with SMILES and 11,821 with InChIKey |
 | [Chemical OCSR V1.0](chemical-ocsr/data/test.jsonl) | 50 single-page raster PDFs | 536 chemical regions, 277 MOL files and 272 SMILES/InChIKey pairs |
 | [SAR V1.0](sar/data/test.jsonl) | 30 complete patents · 15 in Chinese and 15 in English | 2,672 activity records and 410 distinct InChIKeys |
 | [LCA V1.0](lca/data/test.jsonl) | 60 patents · 30 for chemical drugs and 30 for antibodies | Patent identifiers and structures or sequences of candidates that advanced in development |
