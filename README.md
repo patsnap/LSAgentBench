@@ -30,10 +30,7 @@ A patent may name a compound in a claim, depict its structure in a drawing and r
 
 ### Looking ahead
 
-We plan to expand LSAgentBench with more real-world tasks for life science agents.
-
-- **Target discovery** — Weigh supporting and conflicting evidence from genetics, functional studies and clinical research to prioritize targets for validation.
-- **Competitive intelligence** — Compare drug development programs for the same indication, track key changes over time and cite the relevant patents and clinical trial records.
+LSAgentBench will expand to evaluate life science agents on real-world user tasks such as target discovery and competitive intelligence analysis.
 
 ## Test sets
 
