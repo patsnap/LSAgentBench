@@ -1,6 +1,6 @@
 # 专利多模态-Sequence Extraction from Tables
 
-[PatentLSBench](../README.zh.md) · [English](README.md) | **简体中文**
+[LSAgentBench](../README.zh.md) · [English](README.md) | **简体中文**
 
 `test.jsonl` 每行对应一篇专利。模型从专利 PDF 指定页的表格中提取核酸和蛋白质序列，返回编号、类型、原文与标准化序列。
 

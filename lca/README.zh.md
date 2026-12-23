@@ -1,6 +1,6 @@
 # LCA-bench
 
-[PatentLSBench](../README.zh.md) · [English](README.md) | **简体中文**
+[LSAgentBench](../README.zh.md) · [English](README.md) | **简体中文**
 
 LCA-bench 评测 AI Agent 能否仅凭一篇核心物质专利中的证据，筛选出实际进入后续研发的分子。候选名单按优先级排列，每项给出专利内标识及对应的化学结构或抗体序列。
 
@@ -65,6 +65,6 @@ print(len(tasks), pdf.is_file())  # 60 True
   author  = {PatSnap},
   year    = {2026},
   version = {1.0},
-  url     = {https://github.com/patsnap/PatentLSBench/tree/main/lca}
+  url     = {https://github.com/patsnap/LSAgentBench/tree/main/lca}
 }
 ```

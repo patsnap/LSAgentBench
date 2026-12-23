@@ -1,6 +1,6 @@
 # Patent Multimodal-Sequence Extraction from Tables
 
-[PatentLSBench](../README.md) · **English** | [简体中文](README.zh.md)
+[LSAgentBench](../README.md) · **English** | [简体中文](README.zh.md)
 
 Each line of `test.jsonl` represents one patent. Extract nucleotide and protein sequences from tables on the target PDF pages and report each sequence’s ID, type, original text and normalized form.
 

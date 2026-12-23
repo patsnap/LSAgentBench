@@ -1,6 +1,6 @@
 # Patent Multimodal-Chemical NER
 
-[PatentLSBench](../README.md) · **English** | [简体中文](README.zh.md)
+[LSAgentBench](../README.md) · **English** | [简体中文](README.zh.md)
 
 Chemical NER evaluates how well models identify chemical names in patent text, locate each mention and link it to a molecular structure. The patents cover pharmaceutical formulations, crystalline forms, combination therapies and drug interactions in Chinese, English, Japanese and Korean.
 

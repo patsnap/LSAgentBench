@@ -1,6 +1,6 @@
 # 专利多模态-Chemical OCSR
 
-[PatentLSBench](../README.zh.md) · [English](README.md) | **简体中文**
+[LSAgentBench](../README.zh.md) · [English](README.md) | **简体中文**
 
 Chemical OCSR 评测模型从专利图像中定位化学结构并识别分子的能力。整页输入为单页栅格 PDF，模型输出化学区域的边界框及分子结构。裁图输入只评测分子识别。
 

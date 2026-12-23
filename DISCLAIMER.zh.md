@@ -1,10 +1,10 @@
-# PatentLSBench 免责声明
+# LSAgentBench 免责声明
 
 [English](DISCLAIMER.md) | **简体中文**
 
 ## 范围与用途
 
-PatentLSBench 提供用于研究和评测 AI 系统生命科学专利任务能力的数据集、参考标注、评价规范及配套材料。当前发布内容包括专利多模态-Chemical NER、专利多模态-Chemical OCSR、专利多模态-Sequence Extraction from Tables 和专利多模态-SAR。
+LSAgentBench 提供用于研究和评测 AI 系统生命科学专利任务能力的数据集、参考标注、评价规范及配套材料。当前发布内容包括专利多模态-Chemical NER、专利多模态-Chemical OCSR、专利多模态-Sequence Extraction from Tables 和专利多模态-SAR。
 
 本声明适用于已公开的专利权利要求与说明书、单页及完整专利 PDF、图像、原始 MOL 文件、派生分子标识符、序列记录、活性记录与结构关联、标签、参考答案、评价规范及文档。本文所称模型输出或评测结果，是指使用者或外部系统产生的结果；发布本基准本身不代表提供模型或认证这些结果。
 

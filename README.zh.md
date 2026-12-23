@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="assets/brand-logos.svg" alt="PatentLSBench and PatSnap" width="704">
+  <img src="assets/brand-logos.svg" alt="LSAgentBench and PatSnap" width="704">
 </p>
 
-<h1 align="center">PatentLSBench</h1>
+<h1 align="center">LSAgentBench</h1>
 
 [English](README.md) | **简体中文**
 
-**面向模型与 AI Agent 的生命科学专利评测基准**
+**面向生命科学真实任务的 AI Agent 与模型评测基准**
 
-权利要求书中的化学名称、附图中的结构式和活性表中的编号，可能指向同一种化合物。PatentLSBench 评测模型能否关联这些证据，以及 Agent 能否据此筛选候选分子、回答研究问题。
+同一种化合物，在专利权利要求中可能以化学名称出现，在附图中以结构式呈现，在活性表中则只用一个编号指代。LSAgentBench 评测模型能否关联这些证据，以及 Agent 能否据此筛选候选分子、回答研究问题。
 
 [🤗 专利多模态-Chemical NER](https://huggingface.co/datasets/PatSnap/chemical-ner-bench/blob/main/README.zh.md) · [🤗 专利多模态-Chemical OCSR](https://huggingface.co/datasets/PatSnap/chemical-ocsr-bench/blob/main/README.zh.md) · [🤗 专利多模态-Sequence Extraction from Tables](https://huggingface.co/datasets/PatSnap/table-sequence-bench/blob/main/README.zh.md) · [🤗 专利多模态-SAR](https://huggingface.co/datasets/PatSnap/sar-bench/blob/main/README.zh.md) · [🤗 LCA](https://huggingface.co/datasets/PatSnap/lca-bench/blob/main/README.zh.md)
 
@@ -21,12 +21,19 @@
 | [专利多模态-Sequence Extraction from Tables](table-sequence/README.zh.md) | 完整专利 PDF 与指定页码 | 序列原文、标准化序列、编号、类型及所在表格和页码 |
 | [专利多模态-SAR](sar/README.zh.md) | 含活性测量数据和结构图的完整专利 PDF | 每项活性测量对应的实验条件、小分子代表结构，以及活性与结构各自的证据位置 |
 
-## 场景能力
+## 真实场景评测
 
 | 任务 | 应用场景 | 预期输出 |
 | --- | --- | --- |
 | [LCA](lca/README.zh.md) | 依据一篇核心物质专利中的证据，判断哪些候选分子值得优先推进研发 | 按优先级排序的候选分子及其专利内标识、化学结构或抗体序列。取前 10 项计分。 |
 | **LS Research** | 围绕生命科学研究问题，综合多项证据得出结论 | 附来源引用的回答或研究报告，每项关键结论均可追溯 |
+
+### 后续方向
+
+我们将持续扩展 LSAgentBench，评测生命科学智能体（LS Agent）在更多真实研发任务中的表现。
+
+- **靶点发现**　综合遗传学、功能实验和临床研究的证据，权衡相互矛盾的结果，判断哪些靶点值得优先验证。
+- **竞争情报分析**　结合专利披露和临床试验进展，比较同一适应症下的在研管线，追踪关键变化并标明证据来源。
 
 ## 测试集
 
@@ -47,11 +54,11 @@
 ## 引用
 
 ```bibtex
-@misc{patsnap_patentlsbench_2026,
-  title  = {PatentLSBench},
+@misc{patsnap_lsagentbench_2026,
+  title  = {LSAgentBench},
   author = {PatSnap},
   year   = {2026},
-  url    = {https://github.com/patsnap/PatentLSBench}
+  url    = {https://github.com/patsnap/LSAgentBench}
 }
 ```
 
@@ -59,6 +66,6 @@
 
 代码和项目文档采用 [MIT 许可证](LICENSE)。数据集、标注及配套附件采用 [CC BY-NC 4.0](LICENSE.data)。
 
-PatentLSBench 材料及相关输出可能存在错误或遗漏，不构成法律、专利、医疗或监管意见，也不构成专业认证。使用者在依赖这些材料前须进行审查与验证，确保具备处理材料所需的权利，并遵守适用的许可证及访问条款。详见[完整免责声明](DISCLAIMER.zh.md)。
+LSAgentBench 材料及相关输出可能存在错误或遗漏，不构成法律、专利、医疗或监管意见，也不构成专业认证。使用者在依赖这些材料前须进行审查与验证，确保具备处理材料所需的权利，并遵守适用的许可证及访问条款。详见[完整免责声明](DISCLAIMER.zh.md)。
 
 Copyright (c) 2026 PatSnap.

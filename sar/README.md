@@ -1,6 +1,6 @@
 # Patent Multimodal-SAR
 
-[PatentLSBench](../README.md) · **English** | [简体中文](README.zh.md)
+[LSAgentBench](../README.md) · **English** | [简体中文](README.zh.md)
 
 SAR evaluates how well models extract structure–activity relationships from a complete patent PDF. Each measurement links an activity value and its experimental conditions to a representative small-molecule structure. Activity and structure evidence have separate locations in the patent.
 

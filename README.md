@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="assets/brand-logos.svg" alt="PatentLSBench and PatSnap" width="704">
+  <img src="assets/brand-logos.svg" alt="LSAgentBench and PatSnap" width="704">
 </p>
 
-<h1 align="center">PatentLSBench</h1>
+<h1 align="center">LSAgentBench</h1>
 
 **English** | [简体中文](README.zh.md)
 
-**Life science patent benchmarks for models and AI agents**
+**Evaluating AI agents and models on real-world tasks in the life sciences**
 
-A patent may name a compound in a claim, depict its structure in a drawing and refer to it by number in an assay table. PatentLSBench evaluates how well models connect these pieces of evidence and how agents use them to prioritize drug candidates and answer research questions.
+A patent may name a compound in a claim, depict its structure in a drawing and refer to it by number in an assay table. LSAgentBench tests whether models can connect these clues and whether agents can use the evidence to prioritize drug candidates and answer research questions.
 
 [🤗 Patent Multimodal-Chemical NER](https://huggingface.co/datasets/PatSnap/chemical-ner-bench) · [🤗 Patent Multimodal-Chemical OCSR](https://huggingface.co/datasets/PatSnap/chemical-ocsr-bench) · [🤗 Patent Multimodal-Sequence Extraction from Tables](https://huggingface.co/datasets/PatSnap/table-sequence-bench) · [🤗 Patent Multimodal-SAR](https://huggingface.co/datasets/PatSnap/sar-bench) · [🤗 LCA](https://huggingface.co/datasets/PatSnap/lca-bench)
 
@@ -21,12 +21,19 @@ A patent may name a compound in a claim, depict its structure in a drawing and r
 | [Patent Multimodal-Sequence Extraction from Tables](table-sequence/) | A complete patent PDF and target page numbers | Original and normalized sequences with IDs, types, source tables and page numbers |
 | [Patent Multimodal-SAR](sar/) | A complete patent PDF with activity measurements and structure drawings | Each measurement linked to its experimental context, representative small-molecule structure and separate evidence locations for the activity and structure |
 
-## Scenario-based evaluation
+## Real-world scenarios
 
 | Task | Application | Expected output |
 | --- | --- | --- |
 | [LCA](lca/) | Prioritize drug candidates using evidence from a single composition-of-matter patent | Ranked candidates with identifiers from the patent and chemical structures or antibody sequences. Scoring covers the top 10. |
 | **LS Research** | Synthesize evidence from multiple sources to answer a life science research question | An answer or report with citations linking key findings to their sources |
+
+### Looking ahead
+
+We plan to expand LSAgentBench with more real-world tasks for life science agents.
+
+- **Target discovery** — Weigh supporting and conflicting evidence from genetics, functional studies and clinical research to prioritize targets for validation.
+- **Competitive intelligence** — Compare drug development programs for the same indication, track key changes over time and cite the relevant patents and clinical trial records.
 
 ## Test sets
 
@@ -47,11 +54,11 @@ Each task has its own scores. Reports specify the system, dataset version, scori
 ## Citation
 
 ```bibtex
-@misc{patsnap_patentlsbench_2026,
-  title  = {PatentLSBench},
+@misc{patsnap_lsagentbench_2026,
+  title  = {LSAgentBench},
   author = {PatSnap},
   year   = {2026},
-  url    = {https://github.com/patsnap/PatentLSBench}
+  url    = {https://github.com/patsnap/LSAgentBench}
 }
 ```
 
@@ -59,6 +66,6 @@ Each task has its own scores. Reports specify the system, dataset version, scori
 
 Code and project documentation are licensed under the [MIT License](LICENSE). Datasets, annotations and accompanying assets are released under [CC BY-NC 4.0](LICENSE.data).
 
-PatentLSBench materials and related outputs may contain errors or omissions and do not constitute legal, patent, medical or regulatory advice or professional certification. Users must review and validate them before relying on them, ensure they have the necessary rights to process materials, and comply with applicable licenses and access terms. See the [full disclaimer](DISCLAIMER.md).
+LSAgentBench materials and related outputs may contain errors or omissions and do not constitute legal, patent, medical or regulatory advice or professional certification. Users must review and validate them before relying on them, ensure they have the necessary rights to process materials, and comply with applicable licenses and access terms. See the [full disclaimer](DISCLAIMER.md).
 
 Copyright (c) 2026 PatSnap.

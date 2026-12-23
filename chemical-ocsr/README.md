@@ -1,6 +1,6 @@
 # Patent Multimodal-Chemical OCSR
 
-[PatentLSBench](../README.md) · **English** | [简体中文](README.zh.md)
+[LSAgentBench](../README.md) · **English** | [简体中文](README.zh.md)
 
 Chemical OCSR evaluates how well models locate chemical structures on patent pages and identify the molecules they depict. For a single-page raster PDF, the model returns bounding boxes and molecular structures. For a cropped drawing, it returns the molecular structure.
 

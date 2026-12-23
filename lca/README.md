@@ -1,6 +1,6 @@
 # LCA-bench
 
-[PatentLSBench](../README.md) · **English** | [简体中文](README.zh.md)
+[LSAgentBench](../README.md) · **English** | [简体中文](README.zh.md)
 
 LCA-bench evaluates whether an AI agent can identify the molecule that advanced in development using only the evidence in a composition-of-matter patent. Each ranked candidate includes its identifier in the patent and the corresponding chemical structure or antibody sequences.
 
@@ -65,6 +65,6 @@ Code and project documentation are licensed under [MIT](../LICENSE). Data, annot
   author  = {PatSnap},
   year    = {2026},
   version = {1.0},
-  url     = {https://github.com/patsnap/PatentLSBench/tree/main/lca}
+  url     = {https://github.com/patsnap/LSAgentBench/tree/main/lca}
 }
 ```

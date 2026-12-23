@@ -1,6 +1,6 @@
 # 专利多模态-SAR
 
-[PatentLSBench](../README.zh.md) · [English](README.md) | **简体中文**
+[LSAgentBench](../README.zh.md) · [English](README.md) | **简体中文**
 
 SAR 评测模型从单篇完整专利 PDF 中提取构效关系数据的能力。模型须将每项活性测量与实验条件、受试小分子的代表结构关联，并分别定位活性证据与结构证据。
 

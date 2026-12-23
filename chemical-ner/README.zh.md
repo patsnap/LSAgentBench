@@ -1,6 +1,6 @@
 # 专利多模态-Chemical NER
 
-[PatentLSBench](../README.zh.md) · [English](README.md) | **简体中文**
+[LSAgentBench](../README.zh.md) · [English](README.md) | **简体中文**
 
 Chemical NER 评测模型从专利文本中识别化学实体、定位名称并关联分子结构的能力。输入覆盖中文、英文、日文和韩文专利，主题包括药物制剂、晶型、联合用药和药物相互作用。
 
