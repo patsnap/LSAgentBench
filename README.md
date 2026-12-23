@@ -10,7 +10,7 @@
 
 A patent may name a compound in a claim, depict its structure in a drawing and refer to it by number in an assay table. PatentLSBench evaluates how well models connect these pieces of evidence and how agents use them to prioritize drug candidates and answer research questions.
 
-[🤗 Chemical NER](https://huggingface.co/datasets/PatSnap/chemical-ner-bench) · [🤗 Chemical OCSR](https://huggingface.co/datasets/PatSnap/chemical-ocsr-bench) · [🤗 SAR](https://huggingface.co/datasets/PatSnap/sar-bench) · [🤗 LCA](https://huggingface.co/datasets/PatSnap/lca-bench)
+[🤗 Chemical NER](https://huggingface.co/datasets/PatSnap/chemical-ner-bench) · [🤗 Chemical OCSR](https://huggingface.co/datasets/PatSnap/chemical-ocsr-bench) · [🤗 Table Sequence Extraction](https://huggingface.co/datasets/PatSnap/table-sequence-bench) · [🤗 SAR](https://huggingface.co/datasets/PatSnap/sar-bench) · [🤗 LCA](https://huggingface.co/datasets/PatSnap/lca-bench)
 
 ## Multimodal recognition
 
@@ -18,6 +18,7 @@ A patent may name a compound in a claim, depict its structure in a drawing and r
 | --- | --- | --- |
 | [Chemical NER](chemical-ner/) | The full set of claims or the full description from one patent | Chemical names, their positions in the text and the corresponding molecular structures |
 | [Chemical OCSR](chemical-ocsr/) | A cropped structure drawing or a single PDF page | Molecular structures for both input types, plus bounding boxes for chemical regions on full pages |
+| [Table Sequence Extraction](table-sequence/) | A complete patent PDF and target page numbers | Original and normalized sequences with IDs, types, source tables and page numbers |
 | [SAR](sar/) | A complete patent PDF with activity measurements and structure drawings | Each measurement linked to its experimental context, representative small-molecule structure and separate evidence locations for the activity and structure |
 
 ## Scenario-based evaluation
@@ -33,12 +34,13 @@ A patent may name a compound in a claim, depict its structure in a drawing and r
 | --- | --- | --- |
 | [Chemical NER V1.4](chemical-ner/data/test.jsonl) | 21 patents in Chinese, English, Japanese and Korean · 39 sections (18 claims sections and 21 descriptions) | 12,170 mentions, including 11,871 with SMILES and 11,821 with InChIKey |
 | [Chemical OCSR V1.0](chemical-ocsr/data/test.jsonl) | 50 single-page raster PDFs | 536 chemical regions, 277 MOL files and 272 SMILES/InChIKey pairs |
+| [Table Sequence Extraction V1.0](table-sequence/data/test.jsonl) | 50 patents in Chinese (27) and English (23) · 426 target pages | 179 logical tables, 461 table regions and 13,838 sequence records |
 | [SAR V1.0](sar/data/test.jsonl) | 30 complete patents · 15 in Chinese and 15 in English | 2,672 activity records and 410 distinct InChIKeys |
 | [LCA V1.0](lca/data/test.jsonl) | 60 patents · 30 for chemical drugs and 30 for antibodies | Patent identifiers and structures or sequences of candidates that advanced in development |
 
 ## Evaluation
 
-[Chemical NER](evaluation/chemical-ner/) · [Chemical OCSR](evaluation/chemical-ocsr/) · [SAR](evaluation/sar/) · [LCA](lca/evaluation/)
+[Chemical NER](evaluation/chemical-ner/) · [Chemical OCSR](evaluation/chemical-ocsr/) · [Table Sequence Extraction](evaluation/table-sequence/) · [SAR](evaluation/sar/) · [LCA](lca/evaluation/)
 
 Each task has its own scores. Reports specify the system, dataset version, scoring unit, reference coverage and matching criteria. Compare systems using the same evidence, information cutoff, tools and execution budget.
 
