@@ -1,8 +1,8 @@
-# SAR Bench
+# 专利多模态-SAR
 
 [PatentLSBench](../README.zh.md) · [English](README.md) | **简体中文**
 
-SAR Bench 评测模型从单篇完整专利 PDF 中提取构效关系数据的能力。模型须将每项活性测量与实验条件、受试小分子的代表结构关联，并分别定位活性证据与结构证据。
+SAR 评测模型从单篇完整专利 PDF 中提取构效关系数据的能力。模型须将每项活性测量与实验条件、受试小分子的代表结构关联，并分别定位活性证据与结构证据。
 
 分子身份评测覆盖结构明确的完整小分子。联合治疗记录保留共同用药信息。大分子共同用药、Markush 结构、片段及不确定结构不参与分子身份计分。
 
@@ -97,7 +97,7 @@ references = records[0]["ground_truth"]
 
 ```bibtex
 @dataset{patsnap_sar_bench_2026,
-  title   = {SAR Bench},
+  title   = {Patent Multimodal-SAR},
   author  = {{PatSnap}},
   year    = {2026},
   version = {1.0},

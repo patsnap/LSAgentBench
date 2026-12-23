@@ -1,10 +1,10 @@
-# Table Sequence Extraction Bench
+# 专利多模态-Sequence Extraction from Tables
 
 [PatentLSBench](../README.zh.md) · [English](README.md) | **简体中文**
 
 `test.jsonl` 每行对应一篇专利。模型从专利 PDF 指定页的表格中提取核酸和蛋白质序列，返回编号、类型、原文与标准化序列。
 
-[JSONL 测试集](data/test.jsonl) · [专利 PDF](assets/pdfs/) · [Hugging Face V1.0](https://huggingface.co/datasets/PatSnap/table-sequence-bench/blob/V1.0/README.zh.md) · [评测规则](../evaluation/table-sequence/README.zh.md)
+[JSONL 测试集](data/test.jsonl) · [专利 PDF](assets/pdfs/) · [Hugging Face V1.0](https://huggingface.co/datasets/PatSnap/table-sequence-bench/blob/main/README.zh.md) · [评测规则](../evaluation/table-sequence/README.zh.md)
 
 ## 测试集 V1.0
 
@@ -82,7 +82,7 @@ Hugging Face 的默认配置 `patents` 与 JSONL 逐行对应。按表或序列�
 
 ```bibtex
 @dataset{patsnap_table_sequence_bench_2026,
-  title   = {Table Sequence Extraction Bench},
+  title   = {Patent Multimodal-Sequence Extraction from Tables},
   author  = {{PatSnap}},
   year    = {2026},
   version = {1.0},

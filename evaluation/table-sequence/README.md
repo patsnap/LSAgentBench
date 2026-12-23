@@ -1,4 +1,4 @@
-# Table Sequence Extraction Evaluation · V1.0
+# Patent Multimodal-Sequence Extraction from Tables · Evaluation V1.0
 
 [Dataset](../../table-sequence/README.md) · **English** | [简体中文](README.zh.md)
 

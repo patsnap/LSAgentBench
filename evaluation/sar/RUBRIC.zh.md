@@ -1,4 +1,4 @@
-# SAR 评价规则 V1.0
+# 专利多模态-SAR · 评价规则 V1.0
 
 [English](RUBRIC.md) | **简体中文**
 

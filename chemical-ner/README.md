@@ -1,10 +1,10 @@
-# Chemical NER Bench
+# Patent Multimodal-Chemical NER
 
 [PatentLSBench](../README.md) · **English** | [简体中文](README.zh.md)
 
-Chemical NER Bench evaluates how well models identify chemical names in patent text, locate each mention and link it to a molecular structure. The patents cover pharmaceutical formulations, crystalline forms, combination therapies and drug interactions in Chinese, English, Japanese and Korean.
+Chemical NER evaluates how well models identify chemical names in patent text, locate each mention and link it to a molecular structure. The patents cover pharmaceutical formulations, crystalline forms, combination therapies and drug interactions in Chinese, English, Japanese and Korean.
 
-[JSONL test set](data/test.jsonl) · [Hugging Face V1.4](https://huggingface.co/datasets/PatSnap/chemical-ner-bench/tree/V1.4) · [Evaluation](../evaluation/chemical-ner/README.md)
+[JSONL test set](data/test.jsonl) · [Hugging Face V1.4](https://huggingface.co/datasets/PatSnap/chemical-ner-bench) · [Evaluation](../evaluation/chemical-ner/README.md)
 
 ## Test set V1.4
 
@@ -91,7 +91,7 @@ The dataset and related outputs may contain errors or omissions and do not const
 
 ```bibtex
 @dataset{patsnap_chemical_ner_bench_2026,
-  title = {Chemical NER Bench},
+  title = {Patent Multimodal-Chemical NER},
   author = {{PatSnap}},
   year = {2026},
   version = {1.4},

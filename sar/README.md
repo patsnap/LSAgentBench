@@ -1,8 +1,8 @@
-# SAR Bench
+# Patent Multimodal-SAR
 
 [PatentLSBench](../README.md) · **English** | [简体中文](README.zh.md)
 
-SAR Bench evaluates how well models extract structure–activity relationships from a complete patent PDF. Each measurement links an activity value and its experimental conditions to a representative small-molecule structure. Activity and structure evidence have separate locations in the patent.
+SAR evaluates how well models extract structure–activity relationships from a complete patent PDF. Each measurement links an activity value and its experimental conditions to a representative small-molecule structure. Activity and structure evidence have separate locations in the patent.
 
 Molecular identity scoring covers complete, unambiguous small-molecule structures. Combination treatments retain their full experimental context. Macromolecular co-treatments, Markush structures, fragments and indeterminate structures are outside the molecular identity metric.
 
@@ -97,7 +97,7 @@ Code and documentation use [MIT](../LICENSE). Data, annotations and assets use [
 
 ```bibtex
 @dataset{patsnap_sar_bench_2026,
-  title   = {SAR Bench},
+  title   = {Patent Multimodal-SAR},
   author  = {{PatSnap}},
   year    = {2026},
   version = {1.0},

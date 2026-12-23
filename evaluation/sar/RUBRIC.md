@@ -1,4 +1,4 @@
-# SAR evaluation rules V1.0
+# Patent Multimodal-SAR · Evaluation rules V1.0
 
 **English** | [简体中文](RUBRIC.zh.md)
 

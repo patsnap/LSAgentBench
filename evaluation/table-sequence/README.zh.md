@@ -1,4 +1,4 @@
-# 表格序列抽取评测 · V1.0
+# 专利多模态-Sequence Extraction from Tables · 评测 V1.0
 
 [数据集](../../table-sequence/README.zh.md) · [English](README.md) | **简体中文**
 

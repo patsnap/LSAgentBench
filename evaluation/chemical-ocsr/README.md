@@ -1,4 +1,4 @@
-# Chemical OCSR evaluation V1.0
+# Patent Multimodal-Chemical OCSR · Evaluation V1.0
 
 [Dataset](../../chemical-ocsr/README.md) · **English** | [简体中文](README.zh.md)
 

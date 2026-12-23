@@ -1,4 +1,4 @@
-# Chemical NER 评测 · V1.4
+# 专利多模态-Chemical NER · 评测 V1.4
 
 [数据集](../../chemical-ner/README.zh.md) · [English](README.md) | **简体中文**
 

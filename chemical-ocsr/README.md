@@ -1,4 +1,4 @@
-# Chemical OCSR
+# Patent Multimodal-Chemical OCSR
 
 [PatentLSBench](../README.md) · **English** | [简体中文](README.zh.md)
 
@@ -72,7 +72,7 @@ Report image recognition, PDF Layout and PDF molecular recognition separately. I
 
 ```bibtex
 @dataset{patsnap_chemical_ocsr_2026,
-  title   = {Patent Page Chemical Structure Detection and Recognition Benchmark},
+  title   = {Patent Multimodal-Chemical OCSR},
   author  = {PatSnap},
   year    = {2026},
   version = {1.0},

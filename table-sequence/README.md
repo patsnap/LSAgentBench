@@ -1,10 +1,10 @@
-# Table Sequence Extraction Bench
+# Patent Multimodal-Sequence Extraction from Tables
 
 [PatentLSBench](../README.md) · **English** | [简体中文](README.zh.md)
 
 Each line of `test.jsonl` represents one patent. Extract nucleotide and protein sequences from tables on the target PDF pages and report each sequence’s ID, type, original text and normalized form.
 
-[JSONL test set](data/test.jsonl) · [Patent PDFs](assets/pdfs/) · [Hugging Face V1.0](https://huggingface.co/datasets/PatSnap/table-sequence-bench/tree/V1.0) · [Evaluation](../evaluation/table-sequence/README.md)
+[JSONL test set](data/test.jsonl) · [Patent PDFs](assets/pdfs/) · [Hugging Face V1.0](https://huggingface.co/datasets/PatSnap/table-sequence-bench) · [Evaluation](../evaluation/table-sequence/README.md)
 
 ## Test set V1.0
 
@@ -82,7 +82,7 @@ Link predictions by `pn` and match tables by source pages and label, using table
 
 ```bibtex
 @dataset{patsnap_table_sequence_bench_2026,
-  title   = {Table Sequence Extraction Bench},
+  title   = {Patent Multimodal-Sequence Extraction from Tables},
   author  = {{PatSnap}},
   year    = {2026},
   version = {1.0},

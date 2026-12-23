@@ -1,4 +1,4 @@
-# Chemical NER evaluation · V1.4
+# Patent Multimodal-Chemical NER · Evaluation V1.4
 
 [Dataset](../../chemical-ner/README.md) · **English** | [简体中文](README.zh.md)
 

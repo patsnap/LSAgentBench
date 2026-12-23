@@ -1,4 +1,4 @@
-# Chemical OCSR
+# 专利多模态-Chemical OCSR
 
 [PatentLSBench](../README.zh.md) · [English](README.md) | **简体中文**
 
@@ -72,7 +72,7 @@ print(regions[0]["id"], regions[0]["region_image"].size)
 
 ```bibtex
 @dataset{patsnap_chemical_ocsr_2026,
-  title   = {Patent Page Chemical Structure Detection and Recognition Benchmark},
+  title   = {Patent Multimodal-Chemical OCSR},
   author  = {PatSnap},
   year    = {2026},
   version = {1.0},

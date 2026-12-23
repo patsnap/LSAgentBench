@@ -1,4 +1,4 @@
-# Chemical OCSR 评测 V1.0
+# 专利多模态-Chemical OCSR · 评测 V1.0
 
 [数据集](../../chemical-ocsr/README.zh.md) · [English](README.md) | **简体中文**
 

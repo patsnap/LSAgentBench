@@ -1,10 +1,10 @@
-# Chemical NER Bench
+# 专利多模态-Chemical NER
 
 [PatentLSBench](../README.zh.md) · [English](README.md) | **简体中文**
 
-Chemical NER Bench 评测模型从专利文本中识别化学实体、定位名称并关联分子结构的能力。输入覆盖中文、英文、日文和韩文专利，主题包括药物制剂、晶型、联合用药和药物相互作用。
+Chemical NER 评测模型从专利文本中识别化学实体、定位名称并关联分子结构的能力。输入覆盖中文、英文、日文和韩文专利，主题包括药物制剂、晶型、联合用药和药物相互作用。
 
-[JSONL 测试集](data/test.jsonl) · [Hugging Face V1.4](https://huggingface.co/datasets/PatSnap/chemical-ner-bench/blob/V1.4/README.zh.md) · [评测规则](../evaluation/chemical-ner/README.zh.md)
+[JSONL 测试集](data/test.jsonl) · [Hugging Face V1.4](https://huggingface.co/datasets/PatSnap/chemical-ner-bench/blob/main/README.zh.md) · [评测规则](../evaluation/chemical-ner/README.zh.md)
 
 ## 测试集 V1.4
 
@@ -91,7 +91,7 @@ model_inputs = records.select_columns([
 
 ```bibtex
 @dataset{patsnap_chemical_ner_bench_2026,
-  title = {Chemical NER Bench},
+  title = {Patent Multimodal-Chemical NER},
   author = {{PatSnap}},
   year = {2026},
   version = {1.4},
