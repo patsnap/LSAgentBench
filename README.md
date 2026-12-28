@@ -65,4 +65,6 @@ Code and project documentation are licensed under the [MIT License](LICENSE). Da
 
 LSAgentBench materials and related outputs may contain errors or omissions and do not constitute legal, patent, medical or regulatory advice or professional certification. Users must review and validate them before relying on them, ensure they have the necessary rights to process materials, and comply with applicable licenses and access terms. See the [full disclaimer](DISCLAIMER.md).
 
-Copyright (c) 2026 PatSnap.
+Copyright (c) 2026 Patsnap. All rights reserved except as expressly licensed under the applicable license terms.
+
+Patsnap and any associated names, logos, product names, service names, designs, and slogans are trademarks or registered trademarks of Patsnap or its affiliates. No trademark license is granted under the MIT License, CC BY-NC 4.0, or any other applicable license unless expressly stated.
