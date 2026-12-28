@@ -65,6 +65,6 @@ LSAgentBench 将持续扩展面向真实用户场景的生命科学 Agent 评测
 
 LSAgentBench 材料及相关输出可能存在错误或遗漏，不构成法律、专利、医疗或监管意见，也不构成专业认证。使用者在依赖这些材料前须进行审查与验证，确保具备处理材料所需的权利，并遵守适用的许可证及访问条款。详见[完整免责声明](DISCLAIMER.zh.md)。
 
-Copyright (c) 2026 Patsnap. All rights reserved except as expressly licensed under the applicable license terms.
+版权所有 © 2026 Patsnap。除适用许可条款明确授予的权利外，Patsnap 保留所有权利。
 
-Patsnap and any associated names, logos, product names, service names, designs, and slogans are trademarks or registered trademarks of Patsnap or its affiliates. No trademark license is granted under the MIT License, CC BY-NC 4.0, or any other applicable license unless expressly stated.
+Patsnap 及与其相关的所有名称、标识、产品名称、服务名称、设计和口号均为 Patsnap 或其关联公司的商标或注册商标。除非另有明确规定，MIT 许可证、CC BY-NC 4.0 及任何其他适用许可均不授予任何商标使用许可。
