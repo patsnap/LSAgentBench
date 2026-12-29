@@ -87,7 +87,7 @@ Keep chemical candidates on their own measurement. Repeated occurrences retain t
 
 ## Evaluation
 
-Report the eight content fields, joint correctness across applicable fields and the two provenance dimensions separately. See the [Rubric](../evaluation/sar/RUBRIC.md) for reference coverage, correspondence, detailed criteria and adjudication, and the [evaluation guide](../evaluation/sar/README.md) for execution.
+The primary metric is **record-level joint F1**. An LLM judges whether candidate records describe the same measurement. The scorer then finds a maximum one-to-one matching within each patent. A hit requires every applicable content field to match. The task score is 100 times micro F1 across all 30 patents. Report evidence localization separately. See the [rubric](../evaluation/sar/RUBRIC.md) and [evaluation rules](../evaluation/sar/README.md).
 
 ## License and Disclaimer
 

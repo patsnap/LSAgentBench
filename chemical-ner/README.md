@@ -79,7 +79,7 @@ model_inputs = records.select_columns([
 
 ## Evaluation
 
-Report precision, recall and F1 for name recognition and structure normalization, with separate results for claims and descriptions. See the [evaluation criteria](../evaluation/chemical-ner/README.md).
+The primary metric is **F1 on distinct InChIKeys**. Match full keys after deduplicating within each section. The task score is 100 times the mean F1 over all 39 sections. Report name and span metrics separately. See the [evaluation criteria](../evaluation/chemical-ner/README.md).
 
 ## License and Disclaimer
 

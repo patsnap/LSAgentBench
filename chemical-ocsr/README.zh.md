@@ -66,7 +66,7 @@ print(regions[0]["id"], regions[0]["region_image"].size)
 
 ## 评测
 
-图像识别、PDF Layout 和 PDF 分子识别分别报告。PDF 模式先以 IoU ≥ 0.5 固定一对一 Layout 对应，再比较分子。Layout 覆盖 536 个区域。SMILES 和完整 InChIKey 的固定目标名单各含 272 条。计数规则、计分范围及分子规范化见[评价规则](../evaluation/chemical-ocsr/README.zh.md)。
+核心指标为**端到端分子识别 F1**。按 IoU ≥ 0.50 确定边界框的一对一配对，再比较完整 InChIKey。任务得分为具有有效分子参考的页面的宏平均 F1 乘以 100。覆盖全部 536 个区域的版面定位和裁图识别分别报告。详见[评测规则](../evaluation/chemical-ocsr/README.zh.md)。
 
 ## 引用
 

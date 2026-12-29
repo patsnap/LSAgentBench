@@ -66,7 +66,7 @@ Boxes are `[x1,y1,x2,y2]` in `[0,1]` with a top-left origin. Normalize predictio
 
 ## Evaluation
 
-Report image recognition, PDF Layout and PDF molecular recognition separately. In PDF mode, freeze the one-to-one Layout assignment at IoU ≥ 0.5 before molecular comparison. Layout covers 536 regions. The fixed SMILES and full-InChIKey target lists each contain 272. See the [evaluation rules](../evaluation/chemical-ocsr/README.md) for counting, exact target lists and molecular normalization.
+The primary metric is **end-to-end molecular F1**. Fix the one-to-one box assignment at IoU ≥ 0.50 before matching full InChIKeys. The task score is 100 times the mean F1 across pages with eligible molecular targets. Report layout across all 536 regions and cropped-image recognition separately. See the [evaluation rules](../evaluation/chemical-ocsr/README.md).
 
 ## Citation
 

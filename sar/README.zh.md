@@ -87,7 +87,7 @@ references = records[0]["ground_truth"]
 
 ## 评价
 
-八个内容字段、适用字段联合正确性及两类溯源分别报告。参考覆盖、对应关系、细粒度判据和人工裁决要求见[Rubric](../evaluation/sar/RUBRIC.zh.md)，执行入口见[评估说明](../evaluation/sar/README.zh.md)。
+核心指标为**记录级联合 F1**。大语言模型判断候选记录是否对应同一次测量，评分程序在同一篇专利内进行一对一匹配，使配对数量最多。所有适用内容字段均正确才计为命中。任务得分为 30 篇专利的记录级微平均 F1 乘以 100。证据定位单独计分。详见[判据](../evaluation/sar/RUBRIC.zh.md)与[评测规则](../evaluation/sar/README.zh.md)。
 
 ## 许可证与免责声明
 

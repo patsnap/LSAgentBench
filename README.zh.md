@@ -44,9 +44,25 @@ LSAgentBench 将持续扩展面向真实用户场景的生命科学 Agent 评测
 
 ## 评测规则
 
-[专利多模态-Chemical NER](evaluation/chemical-ner/README.zh.md) · [专利多模态-Chemical OCSR](evaluation/chemical-ocsr/README.zh.md) · [专利多模态-Sequence Extraction from Tables](evaluation/table-sequence/README.zh.md) · [专利多模态-SAR](evaluation/sar/README.zh.md) · [LCA](lca/evaluation/README.zh.md)
+LSAgentBench V1.0 的综合得分（Overall）由三项任务等权计算。各项任务得分均为核心 F1 乘以 100。
 
-各任务独立计分。评测报告列明被测系统、数据版本、计数单位、参考覆盖范围和匹配标准。系统间比较使用相同的证据范围、信息截止时间、工具权限和执行预算。
+| 任务 | 核心指标 | 计算范围 |
+| --- | --- | --- |
+| [Chemical NER](evaluation/chemical-ner/README.zh.md) | InChIKey 去重 F1 | 在每个章节内去重，再对 39 个章节的 F1 取宏平均 |
+| [Chemical OCSR](evaluation/chemical-ocsr/README.zh.md) | 端到端分子识别 F1 | 在 50 份单页 PDF 中，对具有有效分子识别评分的页面取宏平均 |
+| [SAR](evaluation/sar/README.zh.md) | 记录级联合 F1 | 在 30 篇专利上汇总测量记录的命中数、预测数和参考数，计算微平均 |
+
+**综合得分**采用三项任务未经舍入的得分，三项得分须齐全。
+
+$$
+S_{\mathrm{overall}} = \frac{S_{\mathrm{NER}} + S_{\mathrm{OCSR}} + S_{\mathrm{SAR}}}{3}
+$$
+
+每个智能体与模型组合的平均耗时（分钟/例）和平均成本（美元/例）分别用总耗时和总成本除以全部 119 个评测用例数。每个用例权重相同。
+
+**其他任务的评测规则**　[表格序列抽取](evaluation/table-sequence/README.zh.md) · [LCA](lca/evaluation/README.zh.md)
+
+评测报告列明被测系统、数据版本、计数单位、参考覆盖范围和匹配标准。系统间比较使用相同的证据范围、信息截止时间、工具权限和执行预算。
 
 ## 引用
 

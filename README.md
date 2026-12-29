@@ -44,9 +44,25 @@ LSAgentBench will expand to evaluate life science agents on real-world user task
 
 ## Evaluation
 
-[Patent Multimodal-Chemical NER](evaluation/chemical-ner/) · [Patent Multimodal-Chemical OCSR](evaluation/chemical-ocsr/) · [Patent Multimodal-Sequence Extraction from Tables](evaluation/table-sequence/) · [Patent Multimodal-SAR](evaluation/sar/) · [LCA](lca/evaluation/)
+LSAgentBench V1.0 gives equal weight to three tasks. Each task score is 100 times its primary F1.
 
-Each task has its own scores. Reports specify the system, dataset version, scoring unit, reference coverage and matching criteria. Compare systems using the same evidence, information cutoff, tools and execution budget.
+| Task | Primary metric | Aggregation |
+| --- | --- | --- |
+| [Chemical NER](evaluation/chemical-ner/) | F1 on distinct InChIKeys | Deduplicate within each section, then average the 39 section F1 scores. |
+| [Chemical OCSR](evaluation/chemical-ocsr/) | End-to-end molecular F1 | Average page F1 over the pages with valid molecular scores among the 50 single-page PDFs. |
+| [SAR](evaluation/sar/) | Record-level joint F1 | Pool hits, predictions and reference measurements across all 30 patents to compute micro F1. |
+
+**Overall** uses all three unrounded task scores. A score for each task is required.
+
+$$
+S_{\mathrm{overall}} = \frac{S_{\mathrm{NER}} + S_{\mathrm{OCSR}} + S_{\mathrm{SAR}}}{3}
+$$
+
+For each agent–model pair, divide total time in minutes and total cost in USD by 119 to obtain the average time and cost per case. Every case carries equal weight.
+
+**Other task evaluations**　[Sequence Extraction from Tables](evaluation/table-sequence/) · [LCA](lca/evaluation/)
+
+Reports specify the system, dataset version, scoring unit, reference coverage and matching criteria. Compare systems using the same evidence, information cutoff, tools and execution budget.
 
 ## Citation
 

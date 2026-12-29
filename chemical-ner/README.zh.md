@@ -79,7 +79,7 @@ model_inputs = records.select_columns([
 
 ## 评测
 
-名称识别和结构归一化分别报告精确率、召回率和 F1。各项指标按权利要求书和说明书分列，详见[评测规则](../evaluation/chemical-ner/README.zh.md)。
+核心指标为 **InChIKey 去重 F1**。在每个章节内对完整 InChIKey 去重并精确匹配。任务得分为 39 个章节的宏平均 F1 乘以 100。名称和位置指标单独报告。详见[评测规则](../evaluation/chemical-ner/README.zh.md)。
 
 ## 许可证与免责声明
 
